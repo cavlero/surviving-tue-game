@@ -1,0 +1,13 @@
+{
+  "name": "survive-tue",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Mobile persuasion game: Everything Is Fine: Surviving TU/e",
+  "scripts": {
+    "start": "node server.js",
+    "start:static": "python3 -m http.server ${PORT:-8123} --bind ${HOST:-0.0.0.0}",
+    "sim": "node sim/simulate.js",
+    "build": "node build.js",
+    "check": "node sim/simulate.js && node build.js"
+  }
+}

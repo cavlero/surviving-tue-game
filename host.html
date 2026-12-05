@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Everything Is Fine: Surviving TU/e · Host</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="host.css">
+</head>
+<body>
+  <!-- Login -->
+  <main id="login" class="login" hidden>
+    <header class="titlebar"><p class="sub">Projector</p><h1>Everything Is Fine: Surviving TU/e</h1></header>
+    <form id="login-form" class="login-form">
+      <label for="pw">Host password</label>
+      <input id="pw" type="password" autocomplete="current-password" required autofocus>
+      <button class="btn" type="submit">Open the overview</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Briefing: what the game is about and how to read the stat bars, before the join code -->
+  <div id="brief" class="brief" hidden>
+    <header class="topbar">
+      <h1>Everything Is Fine: Surviving TU/e</h1>
+      <p id="brief-sub" class="sub"></p>
+    </header>
+    <main class="brief-body">
+      <section class="brief-goal">
+        <p class="kicker">Your day</p>
+        <div id="brief-lines" class="brief-lines"></div>
+        <div class="brief-objective">
+          <p id="brief-obj-label" class="kicker"></p>
+          <p id="brief-obj" class="brief-obj"></p>
+        </div>
+      </section>
+      <section class="brief-stats" aria-labelledby="brief-stats-h">
+        <h2 id="brief-stats-h">Your stats, at the top of your phone</h2>
+        <div id="brief-rows" class="brief-rows"></div>
+        <p id="brief-key" class="brief-key"></p>
+      </section>
+    </main>
+    <nav class="brief-nav">
+      <button type="button" id="btn-join" class="btn">Show the join code →</button>
+    </nav>
+  </div>
+
+  <!-- Overview -->
+  <div id="host" class="host" hidden>
+    <header class="topbar">
+      <h1>Everything Is Fine: Surviving TU/e</h1>
+      <p id="phase-label" class="sub"></p>
+    </header>
+
+    <aside class="side">
+      <section class="join">
+        <p class="kicker">Join on your phone</p>
+        <div id="qr" class="qr" aria-label="QR code to join"></div>
+        <p id="join-url" class="join-url"></p>
+      </section>
+      <section class="counts" aria-live="polite">
+        <div><b id="n-joined">0</b><span>joined</span></div>
+        <div><b id="n-playing">0</b><span>playing</span></div>
+        <div><b id="n-done">0</b><span>done</span></div>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <!-- Live: where everyone is in the day -->
+      <section id="view-live" class="view">
+        <div class="view-head">
+          <h2>Where everyone is in the day</h2>
+          <p id="live-note" class="note"></p>
+        </div>
+        <div id="timeline" class="timeline" role="img"></div>
+        <div class="low">
+          <p class="kicker">Critically low right now</p>
+          <ul id="low-list" class="low-list"></ul>
+          <p class="note">Each dot is one player. A red dot shows their lowest stat when it is in the danger zone.</p>
+        </div>
+      </section>
+
+      <!-- Outcomes: how the day turned out -->
+      <section id="view-outcomes" class="view" hidden>
+        <div class="view-head">
+          <h2>How the day turned out</h2>
+          <p id="out-note" class="note"></p>
+        </div>
+        <div id="outcome-grid" class="outcome-grid"></div>
+      </section>
+
+      <!-- Reveal: the projector steps through the seven principles; phones follow -->
+      <section id="view-reveal" class="view reveal-view" hidden aria-live="polite"></section>
+    </main>
+
+    <nav class="controls" aria-label="Host controls">
+      <div class="phase-btns">
+        <button type="button" data-phase="live">1 · Live</button>
+        <button type="button" data-phase="outcomes">2 · Show outcomes</button>
+        <button type="button" data-phase="reveal">3 · Reveal</button>
+      </div>
+      <div id="reveal-nav" class="reveal-nav" hidden>
+        <button type="button" id="btn-prev" aria-label="Previous reveal step">←</button>
+        <span id="step-label" class="step-label"></span>
+        <button type="button" id="btn-next" aria-label="Next reveal step">→</button>
+      </div>
+      <div class="misc-btns">
+        <button type="button" id="btn-brief">Briefing</button>
+        <button type="button" id="btn-full">Full screen</button>
+        <button type="button" id="btn-reset">New session</button>
+        <button type="button" id="btn-logout">Log out</button>
+      </div>
+    </nav>
+    <p id="conn" class="conn" role="status" hidden>Reconnecting…</p>
+  </div>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="engine.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

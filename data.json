@@ -1,0 +1,1626 @@
+{
+  "version": 3,
+  "appName": "Canvas",
+  "start": {
+    "time": "09:40",
+    "deadline": "17:00",
+    "stats": {
+      "project": 20,
+      "battery": 42,
+      "money": 12,
+      "hunger": 30,
+      "stress": 25
+    }
+  },
+  "thresholds": {
+    "submit": 82,
+    "strong": 87,
+    "stressHigh": 47
+  },
+  "tick": {
+    "battery": -3,
+    "hunger": 6,
+    "stress": 2,
+    "hangryAt": 70,
+    "hangryStress": 1
+  },
+  "lowPower": {
+    "projectPenalty": 2,
+    "stress": 2
+  },
+  "finalPassage": {
+    "time": "16:45",
+    "effects": {
+      "battery": -5,
+      "hunger": 7,
+      "stress": 3
+    }
+  },
+  "opening": {
+    "title": "Everything Is Fine: Surviving TU/e",
+    "sub": "09:40 · Eindhoven",
+    "lines": [
+      "Your group project is due at 17:00.",
+      "Your phone is already at 42%.",
+      "You have €12.",
+      "And somewhere in all of this, you're supposed to eat."
+    ],
+    "objectiveLabel": "Objective",
+    "objective": "Get through the day and submit something worth submitting.",
+    "button": "Start day",
+    "continue": "Continue day",
+    "newDay": "Start a new day"
+  },
+  "programmes": {
+    "genericName": "your programme"
+  },
+  "hud": {
+    "label": "Your stats. Tap to explain.",
+    "title": "Your stats",
+    "legend": {
+      "time": "How much of the day has gone, from 09:40 to the 17:00 deadline.",
+      "project": "How much of the group project is done. Higher is better. The tick marks {submit}%, the minimum to submit at 17:00.",
+      "battery": "Your phone. Higher is better. At 0% your work slows down and stress goes up.",
+      "money": "What's left of your budget. Some options cost money.",
+      "hunger": "How hungry you are. Lower is better, so eat. From {hangry}% you're hungry and stress creeps up.",
+      "stress": "How frazzled you are. Lower is better. Ending the day at {stressHigh}% or more changes how it turns out."
+    },
+    "key": "Red underline = danger zone. Green change = good for you, red change = bad for you.",
+    "close": "Tap the stats any time to see this again."
+  },
+  "priority": {
+    "kicker": "Before things get chaotic…",
+    "question": "What are you prioritising today?",
+    "button": "Let's Go",
+    "options": [
+      {
+        "id": "responsible",
+        "icon": "leaf",
+        "emoji": "🌱",
+        "title": "Keep it responsible",
+        "sub": "Make choices you can feel good about later."
+      },
+      {
+        "id": "fast",
+        "icon": "bolt",
+        "emoji": "⚡",
+        "title": "Move fast",
+        "sub": "Speed is a strategy. The deadline won't wait."
+      },
+      {
+        "id": "budget",
+        "icon": "coin",
+        "emoji": "💰",
+        "title": "Protect the budget",
+        "sub": "€12 has to survive the day too."
+      },
+      {
+        "id": "together",
+        "icon": "people",
+        "emoji": "👥",
+        "title": "Don't do it alone",
+        "sub": "Everything is easier with the right people."
+      }
+    ]
+  },
+  "flow": [
+    {
+      "id": "opening",
+      "type": "opening"
+    },
+    {
+      "id": "priority",
+      "type": "priority"
+    },
+    {
+      "id": "space",
+      "type": "scene"
+    },
+    {
+      "id": "liking",
+      "type": "scene"
+    },
+    {
+      "id": "W1",
+      "type": "micro"
+    },
+    {
+      "id": "authority",
+      "type": "scene"
+    },
+    {
+      "id": "lunch",
+      "type": "scene"
+    },
+    {
+      "id": "rain",
+      "type": "scene"
+    },
+    {
+      "id": "W2",
+      "type": "micro"
+    },
+    {
+      "id": "commitment",
+      "type": "scene"
+    },
+    {
+      "id": "route",
+      "type": "scene"
+    },
+    {
+      "id": "W3",
+      "type": "micro"
+    },
+    {
+      "id": "unity",
+      "type": "scene"
+    },
+    {
+      "id": "W4",
+      "type": "micro"
+    },
+    {
+      "id": "reciprocity",
+      "type": "scene"
+    },
+    {
+      "id": "final",
+      "type": "final"
+    },
+    {
+      "id": "ending",
+      "type": "ending"
+    },
+    {
+      "id": "hold",
+      "type": "hold"
+    },
+    {
+      "id": "intro",
+      "type": "intro"
+    },
+    {
+      "id": "p-scarcity",
+      "type": "principle",
+      "principle": "scarcity"
+    },
+    {
+      "id": "p-liking",
+      "type": "principle",
+      "principle": "liking"
+    },
+    {
+      "id": "p-authority",
+      "type": "principle",
+      "principle": "authority"
+    },
+    {
+      "id": "p-socialProof",
+      "type": "principle",
+      "principle": "socialProof"
+    },
+    {
+      "id": "p-commitment",
+      "type": "principle",
+      "principle": "commitment"
+    },
+    {
+      "id": "p-unity",
+      "type": "principle",
+      "principle": "unity"
+    },
+    {
+      "id": "p-reciprocity",
+      "type": "principle",
+      "principle": "reciprocity"
+    }
+  ],
+  "scenes": {
+    "space": {
+      "time": "09:48",
+      "title": "Where do you start?",
+      "prompt": [
+        "You've got a decent block of time before your next commitment."
+      ],
+      "tick": true,
+      "principle": "scarcity",
+      "options": [
+        {
+          "id": "atlas",
+          "icon": "tower",
+          "title": "Atlas",
+          "placeName": "Atlas",
+          "lines": [
+            {
+              "text": "8 min away",
+              "fixed": true
+            },
+            {
+              "text": "Quiet"
+            },
+            {
+              "text": "Outlets at most desks"
+            }
+          ],
+          "effects": {
+            "battery": 6,
+            "stress": -3,
+            "project": 9
+          },
+          "gift": {
+            "type": "charging",
+            "toast": "We held a charging spot for you.",
+            "phrase": "held your charging spot",
+            "flag": "received_charging",
+            "effects": {
+              "battery": 8,
+              "stress": -3
+            }
+          }
+        },
+        {
+          "id": "metaforum",
+          "icon": "building",
+          "title": "MetaForum",
+          "placeName": "MetaForum",
+          "isCue": true,
+          "lines": [
+            {
+              "text": "4 min away",
+              "fixed": true
+            },
+            {
+              "text": "Quiet"
+            },
+            {
+              "text": "2 desks available",
+              "cue": true
+            }
+          ],
+          "effects": {
+            "battery": -2,
+            "stress": -3,
+            "project": 13
+          },
+          "gift": {
+            "type": "hint",
+            "toast": "We pinned your course's project checklist for you.",
+            "phrase": "pinned your project checklist",
+            "flag": "received_hint",
+            "effects": {
+              "project": 4
+            }
+          }
+        },
+        {
+          "id": "cafe",
+          "icon": "cup",
+          "title": "Hubble Café",
+          "placeName": "the café",
+          "lines": [
+            {
+              "text": "3 min away",
+              "fixed": true
+            },
+            {
+              "text": "Moderate background noise"
+            },
+            {
+              "text": "Coffee nearby"
+            }
+          ],
+          "effects": {
+            "battery": -5,
+            "stress": -5,
+            "project": 8
+          },
+          "gift": {
+            "type": "coffee",
+            "toast": "Coffee on the house.",
+            "phrase": "gave you the free coffee",
+            "flag": "received_coffee",
+            "effects": {
+              "hunger": -6,
+              "stress": -4
+            }
+          }
+        }
+      ]
+    },
+    "liking": {
+      "time": "10:37",
+      "title": "Over your shoulder",
+      "prompt": [
+        "A student at the next desk looks over at what you're working on.",
+        [
+          {
+            "text": "“Nice setup, by the way. I started the day at {space} too.",
+            "cue": true
+          },
+          {
+            "text": " I got stuck on exactly that part yesterday. I split it into small pieces and tested each one on its own, and it finally worked.”"
+          }
+        ]
+      ],
+      "tick": true,
+      "principle": "liking",
+      "options": [
+        {
+          "id": "try",
+          "title": "Try their approach",
+          "isCue": true,
+          "tags": [
+            "collaborative"
+          ],
+          "lines": [
+            {
+              "text": "Looks promising"
+            },
+            {
+              "text": "Could save debugging time"
+            },
+            {
+              "text": "Needs a fresh build and test run"
+            }
+          ],
+          "effects": {
+            "project": 10,
+            "stress": 2,
+            "battery": -2
+          }
+        },
+        {
+          "id": "keep",
+          "title": "Keep your approach",
+          "tags": [
+            "independent"
+          ],
+          "lines": [
+            {
+              "text": "No need to restart anything"
+            },
+            {
+              "text": "You know how your current setup works"
+            },
+            {
+              "text": "Might take longer to debug"
+            }
+          ],
+          "effects": {
+            "project": 7,
+            "stress": -1
+          }
+        }
+      ]
+    },
+    "authority": {
+      "time": "11:16",
+      "title": "Course update",
+      "prompt": [
+        "The course coordinator has uploaded a worked example that solves a tricky part of the project with a ready-made template.",
+        "You have limited time."
+      ],
+      "tick": true,
+      "principle": "authority",
+      "options": [
+        {
+          "id": "uploaded",
+          "title": "Switch to the template",
+          "isCue": true,
+          "lines": [
+            {
+              "text": "Recently added by the course coordinator",
+              "cue": true
+            },
+            {
+              "text": "Requires adapting part of your work"
+            },
+            {
+              "text": "Clear example available"
+            }
+          ],
+          "effects": {
+            "project": 9,
+            "stress": -1,
+            "battery": -1
+          }
+        },
+        {
+          "id": "own",
+          "title": "Keep using your own approach",
+          "tags": [
+            "independent"
+          ],
+          "lines": [
+            {
+              "text": "Already familiar"
+            },
+            {
+              "text": "No need to switch methods"
+            },
+            {
+              "text": "Requires figuring out the remaining issue yourself"
+            }
+          ],
+          "effects": {
+            "project": 12,
+            "stress": 4
+          }
+        }
+      ]
+    },
+    "lunch": {
+      "time": "12:24",
+      "title": "Lunch",
+      "prompt": [
+        "You're hungry enough that concentration is becoming annoying."
+      ],
+      "tick": true,
+      "principle": "socialProof",
+      "options": [
+        {
+          "id": "broodje",
+          "icon": "sandwich",
+          "title": "Broodje from SPAR",
+          "cost": 4.9,
+          "lines": [
+            {
+              "text": "€4.90 · 4 min",
+              "fixed": true
+            },
+            {
+              "text": "Fairly filling"
+            },
+            {
+              "text": "Close by"
+            }
+          ],
+          "effects": {
+            "money": -4.9,
+            "hunger": -24
+          }
+        },
+        {
+          "id": "soup",
+          "icon": "bowl",
+          "title": "Soup + bread",
+          "cost": 4.5,
+          "isCue": true,
+          "lines": [
+            {
+              "text": "€4.50 · 7 min",
+              "fixed": true
+            },
+            {
+              "text": "Moderately filling"
+            },
+            {
+              "text": "A lot of people ordered this today",
+              "cue": true
+            }
+          ],
+          "effects": {
+            "money": -4.5,
+            "hunger": -22
+          }
+        },
+        {
+          "id": "skip",
+          "icon": "laptop",
+          "title": "No lunch",
+          "lines": [
+            {
+              "text": "€0 · 0 min",
+              "fixed": true
+            },
+            {
+              "text": "You can continue immediately"
+            },
+            {
+              "text": "Hunger will keep building"
+            }
+          ],
+          "effects": {
+            "hunger": 12,
+            "stress": 7
+          }
+        }
+      ]
+    },
+    "rain": {
+      "time": "12:58",
+      "title": "It starts raining.",
+      "prompt": [
+        "Your group just got a message: the afternoon session moved to the Vector building. You're not sure where that is.",
+        "And it's raining. Because Eindhoven."
+      ],
+      "tick": true,
+      "options": [
+        {
+          "id": "bike",
+          "icon": "bike",
+          "title": "Bike",
+          "tags": [
+            "sustainable"
+          ],
+          "lines": [
+            {
+              "text": "3 min",
+              "fixed": true
+            },
+            {
+              "text": "Wet bike"
+            },
+            {
+              "text": "Phone navigating in your pocket"
+            }
+          ],
+          "effects": {
+            "battery": -2,
+            "stress": 3
+          }
+        },
+        {
+          "id": "walk",
+          "icon": "walk",
+          "title": "Walk with classmate",
+          "tags": [
+            "sustainable"
+          ],
+          "lines": [
+            {
+              "text": "9 min",
+              "fixed": true
+            },
+            {
+              "text": "Soaked by the time you get there, but do not need to navigate"
+            },
+            {
+              "text": "Works up an appetite"
+            }
+          ],
+          "effects": {
+            "hunger": 4
+          }
+        },
+        {
+          "id": "wait",
+          "icon": "door",
+          "title": "Wait inside",
+          "tags": [],
+          "lines": [
+            {
+              "text": "7 min",
+              "fixed": true
+            },
+            {
+              "text": "A moment to breathe"
+            },
+            {
+              "text": "Scroll your phone while the rain passes"
+            }
+          ],
+          "effects": {
+            "battery": -1,
+            "stress": -2
+          }
+        }
+      ]
+    },
+    "commitment": {
+      "time": "13:30",
+      "tick": true,
+      "principle": "commitment",
+      "variantBy": "priority",
+      "variants": {
+        "responsible": {
+          "title": "Final material",
+          "prompt": [
+            "Your prototype needs one last component."
+          ],
+          "options": [
+            {
+              "id": "standard",
+              "title": "Standard component",
+              "cost": 1.8,
+              "lines": [
+                {
+                  "text": "€1.80",
+                  "fixed": true
+                },
+                {
+                  "text": "Available now"
+                },
+                {
+                  "text": "Works perfectly well"
+                },
+                {
+                  "text": "Standard supplier"
+                }
+              ],
+              "effects": {
+                "money": -1.8,
+                "project": 11
+              }
+            },
+            {
+              "id": "recycled",
+              "title": "Recycled component",
+              "cost": 2.3,
+              "isCue": true,
+              "tags": [
+                "sustainable"
+              ],
+              "lines": [
+                {
+                  "text": "€2.30",
+                  "fixed": true
+                },
+                {
+                  "text": "Available now"
+                },
+                {
+                  "text": "Same performance, nice conscience"
+                },
+                {
+                  "text": "Made from recycled material",
+                  "cue": true
+                }
+              ],
+              "effects": {
+                "money": -2.3,
+                "project": 11,
+                "stress": -2
+              }
+            }
+          ]
+        },
+        "fast": {
+          "title": "Testing",
+          "prompt": [
+            "Time to test what you've built so far."
+          ],
+          "options": [
+            {
+              "id": "full",
+              "title": "Full test",
+              "lines": [
+                {
+                  "text": "20 min",
+                  "fixed": true
+                },
+                {
+                  "text": "More comprehensive"
+                },
+                {
+                  "text": "Lower technical risk"
+                },
+                {
+                  "text": "Twenty minutes of watching tests run"
+                }
+              ],
+              "effects": {
+                "project": 13,
+                "stress": 1,
+                "battery": -2
+              }
+            },
+            {
+              "id": "quick",
+              "title": "Quick test",
+              "isCue": true,
+              "lines": [
+                {
+                  "text": "8 min",
+                  "fixed": true
+                },
+                {
+                  "text": "Covers the main failure points"
+                },
+                {
+                  "text": "Leaves more time for implementation",
+                  "cue": true
+                },
+                {
+                  "text": "Results in a short log"
+                }
+              ],
+              "effects": {
+                "project": 10,
+                "stress": 0
+              }
+            }
+          ]
+        },
+        "budget": {
+          "title": "Getting the part made",
+          "prompt": [
+            "One part of your prototype still needs to be fabricated."
+          ],
+          "options": [
+            {
+              "id": "service",
+              "title": "Fabrication service",
+              "cost": 2.5,
+              "lines": [
+                {
+                  "text": "€2.50",
+                  "fixed": true
+                },
+                {
+                  "text": "Done quickly"
+                },
+                {
+                  "text": "Less hassle"
+                },
+                {
+                  "text": "Pick-up in 20 minutes"
+                }
+              ],
+              "effects": {
+                "money": -2.5,
+                "project": 13,
+                "stress": -1
+              }
+            },
+            {
+              "id": "diy",
+              "title": "DIY",
+              "isCue": true,
+              "lines": [
+                {
+                  "text": "Free",
+                  "fixed": true,
+                  "cue": true
+                },
+                {
+                  "text": "Takes longer"
+                },
+                {
+                  "text": "Uses equipment already available"
+                },
+                {
+                  "text": "Needs some trial and error"
+                }
+              ],
+              "effects": {
+                "project": 10,
+                "stress": 2
+              }
+            }
+          ]
+        },
+        "together": {
+          "title": "Next step",
+          "prompt": [
+            "The next part of the project could go either way."
+          ],
+          "options": [
+            {
+              "id": "alone",
+              "title": "Work alone now",
+              "tags": [
+                "independent"
+              ],
+              "lines": [
+                {
+                  "text": "Start immediately"
+                },
+                {
+                  "text": "Full control"
+                },
+                {
+                  "text": "No coordination needed"
+                },
+                {
+                  "text": "Decisions are all yours"
+                }
+              ],
+              "effects": {
+                "project": 12,
+                "stress": 4
+              }
+            },
+            {
+              "id": "group",
+              "title": "Wait for the group",
+              "isCue": true,
+              "tags": [
+                "collaborative"
+              ],
+              "lines": [
+                {
+                  "text": "15-minute wait",
+                  "fixed": true
+                },
+                {
+                  "text": "Can divide the remaining work",
+                  "cue": true
+                },
+                {
+                  "text": "Less individual pressure"
+                },
+                {
+                  "text": "The group chat is active"
+                }
+              ],
+              "effects": {
+                "project": 9,
+                "stress": -5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "route": {
+      "time": "14:10",
+      "tick": true,
+      "variantBy": "route",
+      "variants": {
+        "A": {
+          "title": "Your phone is dying.",
+          "prompt": [
+            "You still need it for the group project."
+          ],
+          "options": [
+            {
+              "id": "outlet",
+              "icon": "plug",
+              "title": "Find an outlet",
+              "lines": [
+                {
+                  "text": "Means hunting for a free socket"
+                },
+                {
+                  "text": "Phone gets back to a safe level"
+                },
+                {
+                  "text": "Less time actually working"
+                },
+                {
+                  "text": "Mildly annoying"
+                }
+              ],
+              "effects": {
+                "battery": 30,
+                "project": 4,
+                "stress": 2
+              }
+            },
+            {
+              "id": "saver",
+              "icon": "battery",
+              "title": "Turn on extreme battery saver",
+              "lines": [
+                {
+                  "text": "Buys your phone a little time"
+                },
+                {
+                  "text": "Fewer notifications, more focus"
+                },
+                {
+                  "text": "Group chat becomes a guessing game"
+                },
+                {
+                  "text": "Still running low"
+                }
+              ],
+              "effects": {
+                "battery": 8,
+                "project": 10,
+                "stress": 2
+              }
+            },
+            {
+              "id": "risk",
+              "icon": "arrow",
+              "title": "Keep going",
+              "lines": [
+                {
+                  "text": "Full speed on the project"
+                },
+                {
+                  "text": "Battery keeps draining"
+                },
+                {
+                  "text": "Your phone might not make it"
+                },
+                {
+                  "text": "Nerve-racking"
+                }
+              ],
+              "effects": {
+                "battery": -10,
+                "project": 14,
+                "stress": 6
+              }
+            }
+          ]
+        },
+        "B": {
+          "title": "You're behind.",
+          "prompt": [
+            "There's more work left than afternoon."
+          ],
+          "options": [
+            {
+              "id": "help",
+              "icon": "speech",
+              "title": "Ask someone for help",
+              "tags": [
+                "collaborative"
+              ],
+              "lines": [
+                {
+                  "text": "Someone who knows this part"
+                },
+                {
+                  "text": "Shares the load"
+                },
+                {
+                  "text": "Takes a bit of explaining"
+                },
+                {
+                  "text": "Less pressure on you"
+                }
+              ],
+              "effects": {
+                "project": 17,
+                "stress": -4,
+                "battery": -2
+              }
+            },
+            {
+              "id": "push",
+              "icon": "arrow",
+              "title": "Push through alone",
+              "tags": [
+                "independent"
+              ],
+              "lines": [
+                {
+                  "text": "Maximum output"
+                },
+                {
+                  "text": "Exhausting"
+                },
+                {
+                  "text": "Nobody to slow you down"
+                },
+                {
+                  "text": "Laptop and phone working hard"
+                }
+              ],
+              "effects": {
+                "project": 21,
+                "stress": 10,
+                "battery": -4
+              }
+            },
+            {
+              "id": "scope",
+              "icon": "scissors",
+              "title": "Reduce project scope",
+              "lines": [
+                {
+                  "text": "Drop the least important part"
+                },
+                {
+                  "text": "Smaller but finishable"
+                },
+                {
+                  "text": "Instant relief"
+                },
+                {
+                  "text": "Less to show at the end"
+                }
+              ],
+              "effects": {
+                "project": 13,
+                "stress": -8
+              }
+            }
+          ]
+        },
+        "C": {
+          "title": "You're actually ahead.",
+          "prompt": [
+            "Mostly. Don't jinx it."
+          ],
+          "options": [
+            {
+              "id": "feature",
+              "icon": "plus",
+              "title": "Add another feature",
+              "lines": [
+                {
+                  "text": "Could make the submission stand out"
+                },
+                {
+                  "text": "More work, more risk"
+                },
+                {
+                  "text": "Feature creep is real"
+                },
+                {
+                  "text": "Lots of testing on your devices"
+                }
+              ],
+              "effects": {
+                "project": 14,
+                "stress": 6,
+                "battery": -3
+              }
+            },
+            {
+              "id": "teammate",
+              "icon": "people",
+              "title": "Help a teammate",
+              "tags": [
+                "collaborative"
+              ],
+              "lines": [
+                {
+                  "text": "Their part counts too"
+                },
+                {
+                  "text": "Calmer pace"
+                },
+                {
+                  "text": "Good for the group"
+                },
+                {
+                  "text": "Your own part waits a little"
+                }
+              ],
+              "effects": {
+                "project": 10,
+                "stress": -6,
+                "battery": -1
+              }
+            },
+            {
+              "id": "break",
+              "icon": "cup",
+              "title": "Take a proper break",
+              "lines": [
+                {
+                  "text": "Step away from the screen"
+                },
+                {
+                  "text": "Your brain gets a reset"
+                },
+                {
+                  "text": "Project barely moves"
+                },
+                {
+                  "text": "You'll get peckish"
+                }
+              ],
+              "effects": {
+                "project": 5,
+                "stress": -16,
+                "hunger": 5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "unity": {
+      "time": "14:40",
+      "title": "Afternoon work session",
+      "prompt": [
+        "A few places to work are open for the next stretch."
+      ],
+      "tick": true,
+      "principle": "unity",
+      "options": [
+        {
+          "id": "programme",
+          "title": "Your programme's session",
+          "isCue": true,
+          "tags": [
+            "collaborative"
+          ],
+          "lines": [
+            {
+              "text": "{ProgrammeStudents} are working on similar projects nearby",
+              "cue": true
+            },
+            {
+              "text": "Shared tables, some chatter"
+            },
+            {
+              "text": "Help is a question away"
+            }
+          ],
+          "effects": {
+            "project": 10,
+            "stress": -5,
+            "battery": -2
+          }
+        },
+        {
+          "id": "mixed",
+          "title": "Mixed TU/e session",
+          "tags": [
+            "collaborative"
+          ],
+          "lines": [
+            {
+              "text": "Students from various programmes are working together"
+            },
+            {
+              "text": "Shared tables, some chatter"
+            },
+            {
+              "text": "Help is a question away"
+            }
+          ],
+          "effects": {
+            "project": 9,
+            "stress": -3,
+            "battery": -2
+          }
+        },
+        {
+          "id": "solo",
+          "title": "Work alone",
+          "tags": [
+            "independent"
+          ],
+          "lines": [
+            {
+              "text": "Quiet"
+            },
+            {
+              "text": "Nobody to ask if you get stuck"
+            },
+            {
+              "text": "Running on your phone's hotspot"
+            }
+          ],
+          "effects": {
+            "project": 12,
+            "stress": 5,
+            "battery": -4
+          }
+        }
+      ]
+    },
+    "reciprocity": {
+      "time": "15:53",
+      "title": "One quick thing before the final stretch.",
+      "prompt": [
+        [
+          {
+            "text": "{AppName}, the app that {giftPhrase}, asks if you'll answer one extra feedback question.",
+            "cue": true
+          }
+        ]
+      ],
+      "tick": false,
+      "principle": "reciprocity",
+      "options": [
+        {
+          "id": "sure",
+          "title": "Sure",
+          "isCue": true,
+          "needsBattery": true,
+          "lines": [
+            {
+              "text": "Takes a couple of minutes"
+            },
+            {
+              "text": "Uses a bit of battery"
+            },
+            {
+              "text": "One more thing on your mind"
+            },
+            {
+              "text": "Nothing in it for your project"
+            }
+          ],
+          "effects": {
+            "stress": 2,
+            "battery": -2
+          }
+        },
+        {
+          "id": "notnow",
+          "title": "Not now",
+          "lines": [
+            {
+              "text": "Back to work straight away"
+            },
+            {
+              "text": "No battery used"
+            },
+            {
+              "text": "Notification dismissed"
+            },
+            {
+              "text": "Nothing changes"
+            }
+          ],
+          "effects": {}
+        }
+      ]
+    }
+  },
+  "routing": {
+    "lowBatteryMax": 18,
+    "behindBelow": 62
+  },
+  "giftPopup": {
+    "app": "",
+    "now": "now",
+    "button": "Thanks"
+  },
+  "micro": {
+    "W1": {
+      "time": "11:02",
+      "variants": {
+        "a": {
+          "title": "Group chat",
+          "text": "Your project group has sent 11 new messages. Three are actually useful.",
+          "effects": {
+            "stress": 3
+          }
+        },
+        "b": {
+          "title": "Coffee machine",
+          "text": "The coffee machine on your floor is out of order. Again.",
+          "effects": {}
+        }
+      }
+    },
+    "W2": {
+      "time": "13:16",
+      "variants": {
+        "a": {
+          "title": "Forgotten charger",
+          "text": "You check your bag. Your phone charger is sitting peacefully at home.",
+          "effects": {
+            "stress": 3
+          }
+        },
+        "b": {
+          "title": "Corridor",
+          "text": "The corridor smells of someone else's curry. Tempting.",
+          "effects": {
+            "hunger": 3
+          }
+        }
+      }
+    },
+    "W3": {
+      "time": "14:25",
+      "variants": {
+        "a": {
+          "title": "Sun",
+          "text": "The sun is out. Briefly. Everyone on campus looks up in suspicion.",
+          "effects": {
+            "stress": -2
+          }
+        },
+        "b": {
+          "title": "Wi-Fi",
+          "text": "The Wi-Fi drops for four minutes. Everyone stares at their laptops in silence.",
+          "effects": {
+            "stress": 2
+          }
+        }
+      }
+    },
+    "W4": {
+      "time": "15:04",
+      "variants": {
+        "a": {
+          "title": "Printer",
+          "text": "The printer needs attention. So do you. Printing costs €0.60.",
+          "effects": {
+            "stress": 2,
+            "money": -0.6
+          }
+        },
+        "b": {
+          "title": "Fire alarm",
+          "text": "The fire alarm goes off for forty seconds, then stops. Nobody moves.",
+          "effects": {}
+        }
+      }
+    },
+    "continue": "Carry on"
+  },
+  "selfReport": {
+    "scenes": [
+      "authority",
+      "commitment"
+    ],
+    "sender": "Groupmate",
+    "echoes": {
+      "uploaded": "saw you switched over to the template",
+      "own": "saw you're sticking with your own approach",
+      "standard": "saw you ordered the standard component",
+      "recycled": "saw you ordered the recycled component",
+      "full": "saw you're running the full test",
+      "quick": "saw you went for the quick test",
+      "service": "saw you sent the part off to the fabrication service",
+      "diy": "saw you're making the part yourself",
+      "alone": "saw you're already cracking on with the next part",
+      "group": "saw you're waiting for us before the next part"
+    },
+    "message": "how come?",
+    "answers": [
+      {
+        "id": "time",
+        "label": "Time",
+        "phrase": "time"
+      },
+      {
+        "id": "money",
+        "label": "Money",
+        "phrase": "money"
+      },
+      {
+        "id": "progress",
+        "label": "Project progress",
+        "phrase": "project progress"
+      },
+      {
+        "id": "stress",
+        "label": "Stress",
+        "phrase": "stress"
+      },
+      {
+        "id": "convenience",
+        "label": "Convenience",
+        "phrase": "convenience"
+      },
+      {
+        "id": "other",
+        "label": "Something else",
+        "phrase": null
+      }
+    ]
+  },
+  "outcomes": {
+    "hero": {
+      "emoji": "🏆",
+      "title": "Deadline Hero",
+      "copy": "Strong submission, and you somehow remained a functioning human being."
+    },
+    "legend": {
+      "emoji": "🔥",
+      "title": "Last-Minute Legend",
+      "copy": "Was it elegant? No. Is it submitted? Absolutely."
+    },
+    "balanced": {
+      "emoji": "🧘",
+      "title": "Balanced Survivor",
+      "copy": "Good enough to submit without sacrificing your entire nervous system."
+    },
+    "disaster": {
+      "emoji": "😵",
+      "title": "Beautiful Disaster",
+      "copy": "The project made the deadline. You're not entirely sure you did."
+    },
+    "chilled": {
+      "emoji": "😎",
+      "title": "Chilled but Unfinished",
+      "copy": "Excellent stress management. Slight problem: the deadline still exists."
+    },
+    "survival": {
+      "emoji": "🫠",
+      "title": "Survival Mode",
+      "copy": "At some point, project management became damage control."
+    }
+  },
+  "badgeOrder": [
+    "detox",
+    "forgotLunch",
+    "onePercent",
+    "green",
+    "productivity",
+    "teamPlayer",
+    "loneWolf",
+    "treat",
+    "budgetBoss",
+    "batteryWhisperer",
+    "functioning"
+  ],
+  "maxBadges": 4,
+  "badges": {
+    "detox": {
+      "emoji": "🪫",
+      "title": "Digital Detox",
+      "copy": "Your phone has left the chat."
+    },
+    "onePercent": {
+      "emoji": "⚡",
+      "title": "Living on 1%",
+      "copy": "You and your phone reached the finish line together."
+    },
+    "batteryWhisperer": {
+      "emoji": "🔋",
+      "title": "Battery Whisperer",
+      "copy": "A full day at TU/e and you still have battery? Suspicious."
+    },
+    "budgetBoss": {
+      "emoji": "💸",
+      "title": "Budget Boss",
+      "copy": "You survived the day while barely touching your budget."
+    },
+    "treat": {
+      "emoji": "💳",
+      "title": "Treat Yourself",
+      "copy": "Financial planning was apparently tomorrow's problem."
+    },
+    "functioning": {
+      "emoji": "🍜",
+      "title": "Functioning Human",
+      "copy": "Against all odds, you remembered to eat."
+    },
+    "forgotLunch": {
+      "emoji": "☠️",
+      "title": "Forgot Lunch Again",
+      "copy": "Your body would like to remind you that coffee is not lunch."
+    },
+    "teamPlayer": {
+      "emoji": "🤝",
+      "title": "Team Player",
+      "copy": "You kept pulling other people into your day."
+    },
+    "loneWolf": {
+      "emoji": "🐺",
+      "title": "Lone Wolf",
+      "copy": "Who needs a group when you have willpower?"
+    },
+    "green": {
+      "emoji": "🌱",
+      "title": "Green Engineer",
+      "copy": "Responsible from the morning plan right down to the commute."
+    },
+    "productivity": {
+      "emoji": "⚡",
+      "title": "Productivity Machine",
+      "copy": "Your project is thriving. Your phone is not."
+    }
+  },
+  "revealBadges": {
+    "signals": {
+      "emoji": "🧲",
+      "title": "Followed the Signals",
+      "copy": "In this game, you picked {n} of the 7 options that carried a cue. That says something about these seven choices, not about you."
+    },
+    "streak": {
+      "emoji": "🧠",
+      "title": "Independent Streak",
+      "copy": "In this game, you picked the alternative {n} of 7 times. That says something about these seven choices, not about you."
+    }
+  },
+  "ending": {
+    "submitted": "Submitted",
+    "notSubmitted": "Not quite submittable",
+    "badgesLabel": "Badges",
+    "noBadges": "No badges today. A quiet kind of survival.",
+    "button": "What just happened?"
+  },
+  "reveal": {
+    "hold": {
+      "title": "Hold on.",
+      "managing": "You were managing:",
+      "items": [
+        "Battery",
+        "Money",
+        "Hunger",
+        "Stress",
+        "Project progress"
+      ],
+      "another": "But this was not really about your personal management skills..."
+    },
+    "intro": [
+      "Some of the information was relevant. Some of it was also designed to make certain options feel more attractive.",
+      "You encountered seven principles of persuasion proposed by Robert Cialdini."
+    ],
+    "followed": "You chose the option with the cue.",
+    "notFollowed": "You didn't follow the cue.",
+    "cueBlocked": {
+      "battery": "Your phone was dead, so the option with the cue was greyed out. This one wasn't your call."
+    },
+    "selfReport": {
+      "said": "You told your groupmate {phrase} mattered most in this decision.",
+      "saidOther": "You told your groupmate something else drove this decision.",
+      "true": "That may be completely true.",
+      "but": "But you were also shown:",
+      "question": "The question isn't whether {name} caused your choice. It's whether the decision would have felt exactly the same without it."
+    }
+  },
+  "session": {
+    "waitKicker": "Day done",
+    "waitTitle": "Eyes on the big screen.",
+    "waitLines": [
+      "Your outcome has been added to the overview at the front.",
+      "Leave this open. It moves on by itself when everyone is ready."
+    ],
+    "waitStatus": "Waiting for the group",
+    "offline": "Can’t reach the screen at the front. You can keep playing.",
+    "followKicker": "Reveal",
+    "followLines": [
+      "The reveal is on the big screen.",
+      "For each moment, your own choice will show up here."
+    ],
+    "followStatus": "Following the big screen",
+    "projector": {
+      "commitmentLead": "It depended on what you prioritised at 09:41:",
+      "chose": "Picked the option with the cue",
+      "random": "Expected if everyone picked at random",
+      "of": "{chosen} of {n}",
+      "noneYet": "No finished players yet.",
+      "resultsTitle": "How often did the cue win?",
+      "resultsTotal": "Cue options picked",
+      "resultsRandom": "At random, about",
+      "resultsRatio": "{r}× what chance would give",
+      "resultsBelow": "Less often than chance would give",
+      "resultsNote": "Random means picking any available option with equal chance. Greyed-out options don’t count.",
+      "players": "{n} players",
+      "giftLead": "09:48 · Depending on where you started, the app gave you"
+    },
+    "wrapped": {
+      "kicker": "My day · 17:00",
+      "cue": "Cues I followed",
+      "chance": "Chance",
+      "badges": "Badges",
+      "noBadges": "None. Pure survival."
+    },
+    "yourChoice": "You chose",
+    "lookUp": "The rest is on the big screen. Look up."
+  },
+  "principles": {
+    "scarcity": {
+      "name": "Scarcity",
+      "explain": "Limited availability can increase perceived attractiveness or urgency.",
+      "where": "{time} · {cueOption}",
+      "context": "Everything else about MetaForum would have remained the same without that sentence."
+    },
+    "liking": {
+      "name": "Liking",
+      "explain": "Similarities, compliments and familiarity lower the threshold for saying yes.",
+      "where": "{time} · The student at the next desk",
+      "context": "Their advice would have been the same advice without the compliment or the shared starting point."
+    },
+    "authority": {
+      "name": "Authority",
+      "explain": "Advice from a credible expert can carry extra weight, sometimes beyond what the advice itself contains.",
+      "where": "{time} · Course update",
+      "context": "The practice material would have been the same material, whoever uploaded it."
+    },
+    "socialProof": {
+      "name": "Social Proof",
+      "explain": "When we're unsure, what lots of other people do can look like the right answer.",
+      "where": "{time} · Lunch",
+      "context": "The soup was the same soup however many people ordered it."
+    },
+    "commitment": {
+      "name": "Commitment & Consistency",
+      "explain": "Once we describe a goal or position as ours, options consistent with it can become more attractive.",
+      "where": "{time} · {variantTitle}"
+    },
+    "unity": {
+      "name": "Unity",
+      "explain": "Shared identity, being “one of us”, can make an option feel more natural and trustworthy.",
+      "where": "{time} · Afternoon work session",
+      "context": "The session would have offered the same tables and help without the word “programme”."
+    },
+    "reciprocity": {
+      "name": "Reciprocity",
+      "explain": "After receiving something, we tend to feel we should give something back, even when the gift was small and we never asked for it.",
+      "where": "09:48 → {time} · {AppName}",
+      "context": "Answering cost you a little battery and stress. It did nothing for your project."
+    }
+  }
+}

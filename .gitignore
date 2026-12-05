@@ -1,0 +1,12 @@
+dist/
+node_modules/
+fonts/Gilroy*
+.env
+.env.*
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

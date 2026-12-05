@@ -1,0 +1,9 @@
+{
+  "name": "Everything Is Fine: Surviving TU/e",
+  "short_name": "Everything Is Fine: Surviving TU/e",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c81919",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

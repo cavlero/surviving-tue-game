@@ -1,0 +1,310 @@
+/* Everything Is Fine: Surviving TU/e — styled to the TU/e Visual Identity Manual (V2, 12-2018).
+ *
+ * Rules applied from the manual:
+ *  - Colour (p.16): TU/e Scarlet #C81919 is the main colour, plain text is black, white is the background.
+ *    Secondary theme colours (p.44) are accents only. Full colours only, no tints or shades (p.18).
+ *  - Type (p.17): web = Gilroy Bold for headlines/titles, Lato Regular for plain text. Gilroy is commercial:
+ *    it is used when installed or when a licensed fonts/Gilroy-Bold.woff2 is present, else Lato Black.
+ *  - Typography (p.18, p.36-39): left aligned, no hyphenation, tracking 0. Subtitles are Bold all caps.
+ *    White text sits only on colour areas and is always bold (never Regular).
+ *  - Title bar (p.22-23): full-width colour area, white title + optional caps subtitle, left aligned,
+ *    vertically centred.
+ *  - Graphs/tables (p.40-41): no frame borders, lines only where they add clarity.
+ *  - The TU/e logo is never redrawn (p.6); the game name is set as plain type. */
+@font-face { font-family: "Gilroy"; font-style: normal; font-weight: 700; font-display: swap;
+  src: local("Gilroy-Bold"), local("Gilroy Bold"), url("fonts/Gilroy-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Lato-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/Lato-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/Lato-Black.woff2") format("woff2"); }
+
+:root {
+  /* TU/e palette (manual p.16 + p.44). Hex values exactly as specified. */
+  --tue-scarlet: #c81919;
+  --tue-black: #000000;
+  --tue-white: #ffffff;
+  --tue-dark-blue: #101073;
+  --tue-blue: #0066cc;
+  --tue-cyan: #00a2de;
+  --tue-green: #84d200;
+
+  --font-display: "Gilroy", "Lato", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Roles. Daytime game: white ground, black text, Scarlet colour areas. */
+  --paper: var(--tue-white);
+  --ink: var(--tue-black);
+  --line: var(--tue-black);
+  --area: var(--tue-scarlet);      /* colour areas: title bars, buttons, picked state */
+  --area-ink: var(--tue-white);
+  --pressed: var(--tue-black);
+  --accent-text: var(--tue-scarlet); /* Scarlet as text: bold/large only */
+  --good: var(--tue-blue);          /* correct / OK: secondary colour, never green-vs-red alone */
+  --bad: var(--tue-scarlet);
+  --focus: var(--tue-black);
+
+  --gutter: 16px;
+  --dur: 220ms;
+  color-scheme: light;
+}
+/* After the reveal starts, the page goes "after hours": black ground (a TU/e base colour), white text. */
+body.reveal {
+  --paper: var(--tue-black); --ink: var(--tue-white); --line: var(--tue-white);
+  --pressed: var(--tue-white); --good: var(--tue-cyan); --bad: var(--tue-scarlet); --focus: var(--tue-white);
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body {
+  font: 400 16px/1.4 var(--font-body);
+  letter-spacing: 0; hyphens: manual; text-align: left;
+  min-height: 100dvh;
+  transition: background-color 400ms, color 400ms;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; letter-spacing: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+p { margin: 0; }
+
+/* Display type: Gilroy Bold (Lato Black as fallback). */
+h1, h2, .kicker, .sub, .card-title, .btn, .principle-name,
+.cell .val, .cell .lbl, .micro-head, .statlist span, .chip, .restart {
+  font-family: var(--font-display); font-weight: 900;
+}
+h1 { margin: 0; font-size: 24px; line-height: 1.1; }
+h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+/* Subtitle style: bold, all caps, tracking 0. */
+.kicker, .sub { margin: 0; font-size: 13px; line-height: 1.25; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+
+#app {
+  max-width: 480px; margin: 0 auto; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---------------- HUD: a compact data table ---------------- */
+#hud {
+  position: sticky; top: 0; z-index: 5;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px;
+  padding: 8px var(--gutter) 8px; background: var(--paper);
+  border-bottom: 2px solid var(--line);
+  transition: opacity 400ms;
+}
+#hud[hidden] { display: none; }
+#hud.fade { opacity: 0; }
+.cell { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 4px; position: relative; min-height: 26px; }
+.cell .lbl { font-size: 11px; line-height: 1; text-transform: uppercase; }
+.cell .val { font-size: 15px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+/* Bar = graph mark on a baseline (no frame). Black normally, Scarlet when the value is in trouble. */
+.cell .bar { grid-column: 1 / -1; height: 5px; margin-top: 3px; border-bottom: 1px solid var(--line); }
+.cell .bar i { display: block; height: 4px; background: var(--ink); width: 0; transition: width 350ms ease-out; }
+.cell.low .bar i { background: var(--tue-scarlet); }
+.cell.low .val { color: var(--accent-text); }
+.cell .delta {
+  position: absolute; right: 0; top: -2px; font-family: var(--font-display); font-weight: 900; font-size: 12px;
+  padding: 1px 5px; background: var(--ink); color: var(--paper);
+  opacity: 0; transform: translateY(2px); transition: opacity 150ms, transform 150ms; pointer-events: none; font-variant-numeric: tabular-nums;
+}
+.cell .delta.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .cell .bar i, .cell .delta { transition: none; } }
+/* Change chips: coloured by what the change means for the player, not by its sign
+ * (Hunger +6 is bad, Stress −2 is good). TU/e Green (theme colour) with black text / Scarlet with white. */
+.cell .delta.good { background: var(--tue-green); color: var(--tue-black); }
+.cell .delta.bad { background: var(--tue-scarlet); color: var(--tue-white); }
+/* Danger zone: Scarlet underline on the part of the bar where the stat starts to hurt. Goal: a tick. */
+.cell .bar { position: relative; }
+.cell .bar .zone { position: absolute; bottom: -2px; height: 3px; background: var(--tue-scarlet); }
+.cell .bar .goal { position: absolute; bottom: -1px; width: 2px; height: 9px; margin-left: -1px; background: var(--ink); }
+
+/* Tap the HUD to explain the stats. */
+#hud { cursor: pointer; }
+#hud:focus-visible { outline-offset: -3px; }
+.legend { grid-column: 1 / -1; margin-top: 8px; padding-top: 10px; border-top: 2px solid var(--line); cursor: auto; }
+.legend[hidden] { display: none; }
+.legend-title { font-family: var(--font-display); font-weight: 900; font-size: 13px; text-transform: uppercase; margin-bottom: 6px; }
+.legend dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+.legend dt { font-family: var(--font-display); font-weight: 900; font-size: 11px; text-transform: uppercase; padding-top: 2px; }
+.legend dd { margin: 0; font-size: 14px; line-height: 1.35; }
+.legend-key { font-size: 14px; line-height: 1.35; margin-top: 10px; }
+.legend-close { font-size: 13px; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------- screens ---------------- */
+#screen { flex: 1; padding: 0 var(--gutter) 20px; display: flex; flex-direction: column; outline: none; }
+.screen { display: flex; flex-direction: column; gap: 14px; flex: 1; padding-top: 16px; animation: in var(--dur) ease-out; }
+.screen.out { animation: out 150ms ease-in forwards; pointer-events: none; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes out { to { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .screen, .screen.out { animation: none; } }
+
+/* Title bar (manual p.22-23): full-bleed Scarlet area, white bold type, left aligned, vertically centred. */
+.titlebar {
+  margin: -16px calc(-1 * var(--gutter)) 2px;
+  min-height: 104px; padding: 18px var(--gutter);
+  background: var(--area); color: var(--area-ink);
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+}
+.titlebar h1 { font-size: 26px; line-height: 1.12; }
+.titlebar .sub { font-size: 13px; }
+/* Cover: the opening screen, headline in white on the colour area. */
+.titlebar.cover { min-height: 42vh; justify-content: flex-end; padding-bottom: 24px; }
+.titlebar.cover h1 { font-size: 48px; line-height: 1; }
+
+.prompt { display: flex; flex-direction: column; gap: 6px; }
+.muted { font-size: 14px; line-height: 1.4; }
+.spacer { flex: 1; }
+
+/* Option cards: one component for every option. Square, flat, black rule. */
+.options { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 0;
+  padding: 10px 14px 12px; min-height: 48px;
+  transition: background-color 120ms, color 120ms, border-color 120ms;
+}
+@media (hover: hover) { .card:not([disabled]):hover { border-color: var(--tue-scarlet); } }
+.card:active { background: var(--pressed); color: var(--paper); border-color: var(--pressed); }
+/* Picked/selected: becomes a Scarlet colour area, so its text goes white and bold (manual p.18). */
+.card.picked, .card.selected { background: var(--area); color: var(--area-ink); border-color: var(--area); }
+.card.picked .card-lines li, .card.selected .card-sub { font-weight: 700; }
+.card[disabled] { border-style: dashed; cursor: not-allowed; }
+.card[disabled] .card-title, .card[disabled] .card-lines li:not(.short) { text-decoration: line-through; text-decoration-thickness: 1px; }
+.card:has(.opt-icon) { display: flex; gap: 14px; align-items: flex-start; }
+.card-body { display: block; flex: 1; min-width: 0; }
+/* Option icon: TU/e Scarlet line drawing; white when the card becomes a Scarlet colour area. */
+.opt-icon {
+  flex: none; width: 32px; height: 32px; margin-top: 1px;
+  fill: none; stroke: var(--tue-scarlet); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter;
+}
+.card:active .opt-icon, .card.picked .opt-icon, .card.selected .opt-icon { stroke: currentColor; }
+.card[disabled] .opt-icon { stroke: var(--ink); }
+.card-title { display: block; font-size: 18px; line-height: 1.2; margin-bottom: 4px; }
+.card-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.card-lines li { font-size: 15px; line-height: 1.3; }
+.card-lines li.short { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 13px; color: var(--accent-text); margin-top: 2px; }
+.card .card-sub { display: block; font-size: 15px; line-height: 1.3; }
+
+/* Primary button: Scarlet colour area, white bold caps. */
+.btn {
+  display: block; width: 100%; min-height: 54px; border-radius: 0; cursor: pointer;
+  background: var(--area); color: var(--area-ink); border: 2px solid var(--area);
+  font-size: 16px; text-transform: uppercase; text-align: left; padding: 14px 16px;
+  position: relative;
+}
+.btn::after { content: "→"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-family: var(--font-body); font-weight: 700; }
+.btn:active { background: var(--pressed); border-color: var(--pressed); color: var(--paper); }
+.btn[disabled] { background: transparent; color: var(--ink); border: 2px dashed var(--line); cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost::after { content: none; }
+.btn.ghost:active { background: var(--pressed); color: var(--paper); }
+.sticky-bottom { position: sticky; bottom: 0; padding: 10px 0 8px; background: var(--paper); }
+
+.restart {
+  align-self: flex-start; margin-top: 18px; background: none; border: 0; padding: 8px 0; min-height: 44px; cursor: pointer;
+  font-size: 13px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
+
+/* Opening */
+.opening-lines { display: flex; flex-direction: column; gap: 4px; font-size: 18px; line-height: 1.35; }
+.objective { border-top: 2px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Micro-event: a notification with a black header band. */
+.micro { margin-top: 6vh; border: 2px solid var(--line); }
+.micro-head { margin: 0; padding: 8px 14px; background: var(--ink); color: var(--paper); font-size: 13px; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.micro-body { padding: 14px; font-size: 18px; line-height: 1.35; }
+
+/* App gift pop-up: a micro-event card with an app-notification header. */
+.gift-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ink); color: var(--paper); }
+.gift-head .app-dot { width: 22px; height: 22px; background: var(--tue-scarlet); flex: none; }
+.gift-app { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
+.gift-app b { font-family: var(--font-display); font-size: 15px; }
+.gift-app span, .gift-now { font-size: 12px; opacity: .8; }
+.gift .gift-msg { margin: 0; font-weight: 700; font-size: 20px; }
+
+/* Toast */
+#toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+  width: min(448px, calc(100% - 32px)); background: var(--tue-black); color: var(--tue-white);
+  padding: 12px 14px; font-weight: 700; opacity: 0; pointer-events: none; z-index: 10;
+  transition: opacity 200ms, transform 200ms; display: flex; gap: 12px; align-items: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast .app-dot { width: 18px; height: 18px; background: var(--tue-scarlet); flex: none; }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+
+/* Chat (groupmate) */
+.chat { margin-top: 6vh; display: flex; flex-direction: column; gap: 8px; }
+.chat .who { font-family: var(--font-display); font-weight: 900; font-size: 14px; }
+.bubble { align-self: flex-start; max-width: 88%; border: 2px solid var(--line); border-left: 6px solid var(--tue-scarlet); padding: 12px 14px; font-size: 18px; line-height: 1.35; }
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chip { min-height: 52px; border: 2px solid var(--line); border-radius: 0; background: var(--paper); cursor: pointer; padding: 8px 12px; text-align: left; font-size: 15px; }
+.chip:active { background: var(--area); color: var(--area-ink); border-color: var(--area); }
+
+/* Ending: stats as a simple table (manual p.41): label left, value right, rules between rows. */
+.statlist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--line); }
+.statlist div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.statlist span { font-size: 12px; text-transform: uppercase; }
+.statlist b { font-family: var(--font-display); font-weight: 900; font-size: 18px; }
+.badges { display: flex; flex-direction: column; }
+.badge { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 10px 12px; border-left: 4px solid var(--tue-scarlet); margin-bottom: 8px; }
+.badge b { font-family: var(--font-display); font-weight: 900; font-size: 17px; }
+.badge span { font-size: 15px; line-height: 1.35; }
+
+/* Reveal */
+.saw { border-left: 6px solid var(--tue-scarlet); padding: 4px 0 4px 12px; font-size: 18px; line-height: 1.3; font-weight: 700; }
+/* Principle name: a Scarlet colour area, white bold caps. */
+.principle-name { align-self: flex-start; background: var(--tue-scarlet); color: var(--tue-white); font-size: 24px; line-height: 1.1; text-transform: uppercase; padding: 8px 12px; margin-top: 4px; }
+.panel { border-top: 2px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.progress { display: flex; gap: 4px; }
+.progress i { flex: 1; height: 6px; border-bottom: 1px solid var(--line); }
+.progress i.on { background: var(--tue-scarlet); border-color: var(--tue-scarlet); }
+
+
+/* Classroom session: phone waits here while the projector shows the group's outcomes. */
+.wait-outcome { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1.2; }
+.wait-status { display: flex; align-items: center; gap: 10px; padding-bottom: 24px; }
+.pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--area); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+/* Classroom: final "wrapped" card, made to be screenshotted. Fills one phone screen. */
+body.wrapped-on { --paper: var(--tue-scarlet); --ink: var(--tue-white); }
+body.wrapped-on #screen { padding: 0; }
+.wrapped { gap: 0; padding-top: 0; min-height: 100dvh; color: var(--tue-white); background: var(--tue-scarlet); }
+.wrapped > * { padding: 0 20px; }
+.wr-top { padding-top: 22px; padding-bottom: 18px; }
+.wr-kicker, .wr-label, .wr-stat span, .wr-cue span, .wr-foot { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 12px; letter-spacing: 0; }
+.wr-emoji { font-size: 64px; line-height: 1; margin: 14px 0 8px; }
+.wr-outcome { font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: .98; }
+.wr-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 0; background: var(--tue-scarlet); }
+.wr-stat { background: var(--tue-black); padding: 12px 20px; display: flex; flex-direction: column-reverse; gap: 2px; }
+.wr-stat b, .wr-cue b { font-family: var(--font-display); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.wr-stat b { font-size: 30px; }
+.wr-cue { display: grid; grid-template-columns: 1.4fr 1fr; background: var(--tue-white); color: var(--tue-black); padding: 0; }
+.wr-cue > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; }
+.wr-cue b { font-size: 64px; }
+.wr-cue small { font-size: 28px; }
+.wr-chance { background: var(--tue-cyan); }
+.wr-chance b { font-size: 36px; margin-top: auto; }
+.wr-badges { padding-top: 18px; padding-bottom: 12px; flex: 1; }
+.wr-badges ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wr-badges li { background: var(--tue-black); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-display); font-weight: 900; font-size: 15px; line-height: 1.1; }
+.wr-bemoji { font-size: 28px; line-height: 1; }
+.wr-none { font-family: var(--font-display); font-weight: 900; font-size: 18px; margin-top: 8px; }
+.wr-foot { padding-top: 10px; padding-bottom: 18px; opacity: .85; }
+@media (max-height: 700px) {
+  .wr-top { padding-top: 14px; padding-bottom: 10px; }
+  .wr-emoji { font-size: 40px; margin: 8px 0 4px; }
+  .wr-outcome { font-size: 30px; }
+  .wr-stat { padding: 8px 20px; }
+  .wr-stat b { font-size: 22px; }
+  .wr-cue > div { padding: 10px 20px; }
+  .wr-cue b { font-size: 44px; }
+  .wr-chance b { font-size: 28px; }
+  .wr-badges { padding-top: 10px; }
+  .wr-badges ul { gap: 6px; margin-top: 6px; }
+  .wr-badges li { flex-direction: row; align-items: center; gap: 8px; padding: 7px 10px; font-size: 13px; }
+  .wr-bemoji { font-size: 20px; }
+  .wr-foot { padding-top: 6px; padding-bottom: 12px; }
+}
